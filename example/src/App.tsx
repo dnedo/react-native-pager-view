@@ -37,6 +37,10 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { PagerHookExample } from './PagerHookExample';
 import { NestedHorizontalScrollViewExample } from './NestedHorizontalScrollViewExample';
+import {
+  ModalSetPageHomeScreen,
+  ModalSetPageModalScreen,
+} from './ModalSetPageExample';
 
 const examples = [
   { component: BasicPagerViewExample, name: 'Basic Example' },
@@ -77,6 +81,7 @@ const examples = [
     name: 'Reanimated onPageScroll example',
   },
   { component: CoverflowExample, name: 'CoverflowExample' },
+  { component: ModalSetPageHomeScreen, name: 'ModalSetPageHome' },
 ];
 
 function App() {
@@ -157,6 +162,14 @@ export function Navigation() {
               component={example.component}
             />
           ))}
+          <NavigationStack.Screen
+            name="ModalSetPageModal"
+            component={ModalSetPageModalScreen}
+            options={{
+              presentation: 'modal',
+              animation: 'slide_from_bottom',
+            }}
+          />
         </NavigationStack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
